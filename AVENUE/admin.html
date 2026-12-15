@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin — AVENUE Institut Teknologi &amp; Bisnis ASIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Admin PIN Gate -->
+<div class="pin-overlay" id="pinGate">
+  <div class="pin-card">
+    <img src="logo-asia.png" alt="Logo ASIA">
+    <h3 style="font-family:'Space Grotesk',sans-serif;margin:0 0 6px;font-size:20px">Akses Dashboard Admin</h3>
+    <p style="color:var(--muted);font-size:12.5px;margin:0 0 18px">Masukkan PIN pengelola ruangan ITB ASIA untuk melanjutkan.<br><small>(PIN Demo: <strong>1234</strong>)</small></p>
+    <form onsubmit="unlockAdmin(event)">
+      <input class="input" id="pinInput" type="password" maxlength="8" placeholder="Masukkan PIN (1234)" required style="width:100%;text-align:center;font-size:16px;letter-spacing:4px;margin-bottom:12px">
+      <button class="btn-primary" type="submit" style="width:100%;justify-content:center">Masuk Dashboard Admin</button>
+    </form>
+    <div style="margin-top:14px">
+      <a href="index.html" style="color:var(--muted);font-size:12px;text-decoration:none">← Kembali ke Beranda</a>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <img src="logo-asia.png" alt="Logo Institut Teknologi & Bisnis ASIA">
+      <div>
+        <div class="brand-title">
+          <h1>AVENUE</h1>
+          <span class="campus-badge role-pill-admin">DASHBOARD ADMIN</span>
+        </div>
+        <div class="brand-sub">Manajemen Sarpras, Ruangan &amp; Validasi Peminjaman · ITB ASIA</div>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <a href="index.html" class="nav-link">🏠 Beranda</a>
+      <a href="penyewa.html" class="nav-link">🎓 Halaman Penyewa</a>
+      <a href="admin.html" class="nav-link active-page">🛡️ Dashboard Admin</a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+      <button class="icon-btn" onclick="document.getElementById('requestsPanel').scrollIntoView()">
+        🔔 Antrean <span class="notif-dot" id="notifCount">0</span>
+      </button>
+      <button class="icon-btn" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="icon-btn" onclick="lockAdmin()" title="Kunci Halaman Admin">🔒 Kunci</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="hero-tag">🛡️ Panel Kendali Pengelola Ruangan Kampus</div>
+      <h2>ADMINISTRATION &amp; FACILITY CONTROL <span>ASIASPACE</span></h2>
+      <p>Kelola inventaris 62 ruangan Institut Teknologi &amp; Bisnis ASIA, validasi permohonan penyewaan secara real-time, dan unduh laporan okupansi.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('requestsPanel').scrollIntoView()">Cek Antrean Pengajuan</button>
+        <button class="btn-ghost" onclick="document.getElementById('roomFormPanel').scrollIntoView()">+ Tambah Ruangan Baru</button>
+        <button class="btn-ghost" onclick="resetDemoData()">Reset Data Demo</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="hero-campus.png" alt="Ilustrasi Innovation Hub AVENUE">
+      <div class="hero-collab">
+        <img src="logo-asia.png" alt="Logo ASIA">
+        <div>
+          <strong>Institut Teknologi &amp; Bisnis ASIA</strong>
+          <span>Mode Administrator Aktif · Sinkronisasi Otomatis dengan Portal Penyewa</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Dashboard -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top"><span>Total Ruangan</span><span>🏢</span></div>
+      <div class="stat-val" id="totalCount">62</div>
+      <div class="stat-hint">Tersebar di Lantai 1–4</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Ruangan Tersedia</span><span>✅</span></div>
+      <div class="stat-val" style="color:var(--green)" id="availableCount">62</div>
+      <div class="stat-hint">Siap diajukan peminjaman</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Menunggu Validasi</span><span>⏳</span></div>
+      <div class="stat-val" style="color:var(--amber)" id="pendingCount">0</div>
+      <div class="stat-hint">Perlu persetujuan admin</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Sedang Digunakan</span><span>🔒</span></div>
+      <div class="stat-val" style="color:var(--red)" id="occupiedCount">0</div>
+      <div class="stat-hint">Jadwal aktif disetujui</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Tingkat Okupansi</span><span>📊</span></div>
+      <div class="stat-val" id="occupancyPct">0%</div>
+      <div class="progress-bar"><div class="progress-fill" id="occupancyBar" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <div class="workspace" id="roomsSection">
+    <div>
+      <!-- Antrean Permintaan diletakkan di atas agar Admin langsung melihat -->
+      <section class="panel" id="requestsPanel">
+        <div class="panel-head">
+          <h3>Antrean Permintaan Peminjaman Masuk</h3>
+          <span class="campus-badge" id="reqBadge">0 Permintaan</span>
+        </div>
+        <div id="requestList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Manajemen Seluruh Ruangan</h3>
+          <span class="campus-badge" id="resultCounter">Menampilkan 62 ruangan</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input class="input" id="searchBox" placeholder="Cari nomor, nama ruangan, atau fasilitas..." oninput="render()">
+          </div>
+          <select class="select" id="categoryFilter" onchange="render()">
+            <option value="all">Semua Kategori</option>
+            <option value="Lab & Studio">Lab &amp; Studio</option>
+            <option value="Ruang Kelas">Ruang Kelas</option>
+            <option value="Kantor & Layanan">Kantor &amp; Layanan</option>
+            <option value="Fasilitas Umum">Fasilitas Umum</option>
+          </select>
+          <select class="select" id="statusFilter" onchange="render()">
+            <option value="all">Semua Status</option><option value="restricted">Tidak dapat dipesan</option>
+            <option value="available">Tersedia</option>
+            <option value="pending">Menunggu</option>
+            <option value="occupied">Digunakan</option>
+          </select>
+        </div>
+
+        <div class="pills-row" id="floorTabs">
+          <button class="chip active" onclick="setFloor('all',this)">Semua Lantai</button>
+          <button class="chip" onclick="setFloor(1,this)">Lantai 1</button>
+          <button class="chip" onclick="setFloor(2,this)">Lantai 2</button>
+          <button class="chip" onclick="setFloor(3,this)">Lantai 3</button>
+          <button class="chip" onclick="setFloor(4,this)">Lantai 4</button>
+        </div>
+
+        <div class="room-grid" id="roomGrid"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel" id="roomFormPanel">
+        <div class="panel-head">
+          <h3 id="formModeTitle">Tambah / Edit Ruangan</h3>
+        </div>
+        <form id="roomForm" onsubmit="saveRoom(event)">
+          <input type="hidden" id="editId">
+          <div class="form-2col">
+            <div class="field">
+              <label>Nomor Ruangan</label>
+              <input class="input" id="roomNumber" type="number" min="1" max="999" required placeholder="Contoh: 63">
+            </div>
+            <div class="field">
+              <label>Lantai</label>
+              <select class="select" id="roomFloor">
+                <option value="1">Lantai 1</option>
+                <option value="2">Lantai 2</option>
+                <option value="3">Lantai 3</option>
+                <option value="4">Lantai 4</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-2col">
+            <div class="field">
+              <label>Kategori</label>
+              <select class="select" id="roomCategory">
+                <option value="Lab & Studio">Lab &amp; Studio</option>
+                <option value="Ruang Kelas">Ruang Kelas</option>
+                <option value="Kantor & Layanan">Kantor &amp; Layanan</option>
+                <option value="Fasilitas Umum">Fasilitas Umum</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Kapasitas (Orang)</label>
+              <input class="input" id="roomCapacity" type="number" min="1" max="500" value="35" required>
+            </div>
+          </div>
+          <div class="field">
+            <label>Nama Ruangan</label>
+            <input class="input" id="roomName" required placeholder="Contoh: Lab. AI &amp; Cloud">
+          </div>
+          <div class="field">
+            <label>Fasilitas &amp; Catatan</label>
+            <textarea class="textarea" id="roomNote" placeholder="Contoh: AC, Proyektor, 35 PC Core i7, Wi-Fi Kampus"></textarea>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" type="submit" style="flex:1">Simpan Ruangan</button>
+            <button class="btn btn-sec" type="button" onclick="resetRoomForm()">Reset</button>
+          </div>
+        </form>
+        <div class="notice-box">Setiap perubahan data otomatis tersinkron ke <strong>Portal Penyewa (penyewa.html)</strong>.</div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    AVENUE · Dashboard Administrator Institut Teknologi &amp; Bisnis ASIA
+  </footer>
+</main>
+
+<!-- Room Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h4 id="modalTitle">Detail Ruangan</h4>
+      <button class="btn btn-sec" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+<script src="admin.js"></script>
+<div style="text-align:center;padding:12px;font-size:12px;color:var(--muted)">Data denah: 62 kode lokasi, 31 kandidat reservasi (simulasi). Jadwal kuliah dan izin penggunaan belum diverifikasi.</div>
+</body>
+</html>

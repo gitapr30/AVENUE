@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Penyewa — AVENUE Institut Teknologi &amp; Bisnis ASIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <img src="logo-asia.png" alt="Logo Institut Teknologi & Bisnis ASIA">
+      <div>
+        <div class="brand-title">
+          <h1>AVENUE</h1>
+          <span class="campus-badge role-pill-tenant">PORTAL PENYEWA</span>
+        </div>
+        <div class="brand-sub">Pencarian &amp; Pengajuan Peminjaman Ruangan · ITB ASIA</div>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <a href="index.html" class="nav-link">🏠 Beranda</a>
+      <a href="penyewa.html" class="nav-link active-page">🎓 Portal Penyewa</a>
+      <a href="admin.html" class="nav-link">🛡️ Halaman Admin</a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="hero-tag">🎓 Layanan Peminjaman Ruangan Sivitas Akademika</div>
+      <h2>CARI &amp; AJUKAN RUANGAN KAMPUS DI <span>ASIASPACE</span></h2>
+      <p>Temukan ruang kuliah, laboratorium komputer, studio kreatif, atau aula yang sedang tersedia di Institut Teknologi &amp; Bisnis ASIA dan ajukan jadwal penggunaan secara online.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('roomsSection').scrollIntoView()">Lihat Ruangan Tersedia</button>
+        <button class="btn-ghost" onclick="document.getElementById('tenantFormPanel').scrollIntoView()">Isi Form Peminjaman</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="hero-campus.png" alt="Ilustrasi Ruangan Kampus ASIA">
+      <div class="hero-collab">
+        <img src="logo-asia.png" alt="Logo ASIA">
+        <div>
+          <strong>Institut Teknologi &amp; Bisnis ASIA</strong>
+          <span>Portal Khusus Pemohon / Penyewa Ruangan Kampus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span class="ticker-label">INFO PENYEWA</span>
+    <div class="ticker-track">
+      <span>Hanya ruangan berstatus TERSEDIA yang dapat diajukan. Pastikan mengisi tanggal, jam mulai, dan keperluan kegiatan dengan jelas sebelum mengirim pengajuan.</span>
+    </div>
+  </div>
+
+  <!-- Stats Ringkas untuk Penyewa -->
+  <section class="stats-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="stat-card">
+      <div class="stat-top"><span>Total Ruangan Kampus</span><span>🏢</span></div>
+      <div class="stat-val" id="totalCount">62</div>
+      <div class="stat-hint">Lantai 1–4 ITB ASIA</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Siap Dipinjam</span><span>✅</span></div>
+      <div class="stat-val" style="color:var(--green)" id="availableCount">62</div>
+      <div class="stat-hint">Ruangan kosong saat ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Pengajuan Saya</span><span>📩</span></div>
+      <div class="stat-val" style="color:var(--amber)" id="myTotalCount">0</div>
+      <div class="stat-hint">Total riwayat pengajuan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Disetujui Admin</span><span>🎉</span></div>
+      <div class="stat-val" style="color:var(--accent-2)" id="myApprovedCount">0</div>
+      <div class="stat-hint">Siap digunakan sesuai jadwal</div>
+    </div>
+  </section>
+
+  <div class="workspace" id="roomsSection">
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <h3>Daftar Ruangan Tersedia</h3>
+          <span class="campus-badge" id="resultCounter">Menampilkan 62 ruangan</span>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input class="input" id="searchBox" placeholder="Cari ruangan (contoh: Lab Komputer, Theater, Harvard, Studio)..." oninput="render()">
+          </div>
+          <label style="font-size:12px"><input type="checkbox" id="showRestricted" onchange="render()"> Tampilkan seluruh lokasi denah</label><select class="select" id="categoryFilter" onchange="render()">
+            <option value="all">Semua Kategori</option>
+            <option value="Lab & Studio">Lab &amp; Studio</option>
+            <option value="Ruang Kelas">Ruang Kelas</option>
+            <option value="Kantor & Layanan">Kantor &amp; Layanan</option>
+            <option value="Fasilitas Umum">Fasilitas Umum</option>
+          </select>
+        </div>
+
+        <div class="pills-row" id="floorTabs">
+          <button class="chip active" onclick="setFloor('all',this)">Semua Lantai</button>
+          <button class="chip" onclick="setFloor(1,this)">Lantai 1</button>
+          <button class="chip" onclick="setFloor(2,this)">Lantai 2</button>
+          <button class="chip" onclick="setFloor(3,this)">Lantai 3</button>
+          <button class="chip" onclick="setFloor(4,this)">Lantai 4</button>
+        </div>
+
+        <a class="denah-link" href="denah.png" target="_blank">Lihat denah asli lantai 1–4</a><p>Atur tanggal, jam mulai dan selesai pada formulir untuk memeriksa slot. Daftar ini merupakan kandidat peminjaman, bukan izin resmi kampus.</p><div class="room-grid" id="roomGrid"></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel" id="tenantFormPanel">
+        <div class="panel-head">
+          <h3>Ajukan Peminjaman Ruangan</h3>
+        </div>
+        <form id="tenantForm" onsubmit="submitRequest(event)">
+          <div class="field">
+            <label>Nama Pemohon / Organisasi</label>
+            <input class="input" id="tenantName" required placeholder="Nama lengkap / UKM / Himpunan">
+          </div>
+          <div class="field">
+            <label>Email / Nomor WhatsApp</label>
+            <input class="input" id="tenantContact" required placeholder="08xx / email@asia.ac.id">
+          </div>
+          <div class="field">
+            <label>Pilih Ruangan Tersedia</label>
+            <select class="select" id="tenantRoom" required></select>
+          </div>
+          <div class="form-2col">
+            <div class="field">
+              <label>Tanggal</label>
+              <input class="input" id="tenantDate" type="date" required onchange="render()">
+            </div>
+            <div class="field">
+              <label>Jam Mulai</label>
+              <input class="input" id="tenantTime" type="time" required onchange="render()">
+            </div>
+          </div>
+          <div class="field">
+            <label>Jam Selesai</label><input class="input" id="tenantEnd" type="time" required onchange="render()"><label>Keperluan Kegiatan</label>
+            <textarea class="textarea" id="tenantPurpose" required placeholder="Contoh: Praktikum tambahan, rapat panitia, workshop..."></textarea>
+          </div>
+          <div class="field">
+            <label>Surat / Berkas Pendukung (Opsional)</label>
+            <input class="input" id="tenantFile" type="file">
+          </div>
+          <button class="btn" type="submit" style="width:100%;padding:10px">Kirim Pengajuan Sekarang</button>
+        </form>
+        <div class="notice-box">Pengajuan akan diteruskan ke <strong>Dashboard Admin</strong> untuk divalidasi.</div>
+      </section>
+
+      <section class="panel" id="locationPanel">
+        <div class="panel-head">
+          <h3>Verifikasi Lokasi Kampus</h3>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:0">Sematkan koordinat GPS perangkat saat mengajukan peminjaman di area kampus.</p>
+        <button class="btn btn-sec" type="button" onclick="getLocation()">📍 Ambil Koordinat Lokasi</button>
+        <div id="locationResult" class="notice-box">Koordinat belum diambil.</div>
+      </section>
+
+      <section class="panel" id="myRequestsPanel">
+        <div class="panel-head">
+          <h3>Status Pengajuan Saya</h3>
+        </div>
+        <div id="myRequests"></div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    AVENUE · Portal Penyewa Ruangan Institut Teknologi &amp; Bisnis ASIA
+  </footer>
+</main>
+
+<!-- Room Detail Modal -->
+<div class="modal-backdrop" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h4 id="modalTitle">Detail Ruangan</h4>
+      <button class="btn btn-sec" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+<script src="penyewa.js"></script>
+<div style="text-align:center;padding:12px;font-size:12px;color:var(--muted)">Data denah: 62 kode lokasi, 31 kandidat reservasi (simulasi). Jadwal kuliah dan izin penggunaan belum diverifikasi.</div>
+</body>
+</html>

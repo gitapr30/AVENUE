@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVENUE — Portal Sistem Ruangan Institut Teknologi &amp; Bisnis ASIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <img src="logo-asia.png" alt="Logo Institut Teknologi & Bisnis ASIA">
+      <div>
+        <div class="brand-title">
+          <h1>AVENUE</h1>
+          <span class="campus-badge">ITB ASIA</span>
+        </div>
+        <div class="brand-sub">Sistem Informasi Manajemen Event dan Reservasi Ruangan Kampus Terintegrasi</div>
+      </div>
+    </a>
+
+    <div class="nav-controls">
+      <a href="index.html" class="nav-link active-page">🏠 Beranda</a>
+      <a href="penyewa.html" class="nav-link">🎓 Portal Penyewa</a>
+      <a href="admin.html" class="nav-link">🛡️ Dashboard Admin</a>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">☀️ Light</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="hero-tag">✨ Smart Campus Facility Hub · Institut Teknologi &amp; Bisnis ASIA</div>
+      <h2>EXPLORE &amp; BOOK CAMPUS SPACES AT <span>ASIASPACE</span></h2>
+      <p>Pilih portal akses sesuai peran Anda. Halaman <strong>Penyewa</strong> dan <strong>Admin</strong> kini terpisah sehingga mahasiswa, dosen, maupun pengelola sarpras memiliki ruang kerja masing-masing yang rapi dan aman.</p>
+      <div class="hero-actions">
+        <a href="penyewa.html" class="btn-primary">🎓 Masuk ke Portal Penyewa</a>
+        <a href="admin.html" class="btn-ghost">🛡️ Masuk ke Dashboard Admin</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="hero-campus.png" alt="Ilustrasi Innovation Hub AVENUE">
+      <div class="hero-collab">
+        <img src="logo-asia.png" alt="Logo ASIA">
+        <div>
+          <strong>Institut Teknologi &amp; Bisnis ASIA</strong>
+          <span>Terintegrasi 4 Lantai · 62 Lokasi pada Denah Kampus</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ringkasan Live Status -->
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-top"><span>Total Ruangan</span><span>🏢</span></div>
+      <div class="stat-val" id="totalCount">62</div>
+      <div class="stat-hint">Lantai 1 hingga Lantai 4</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Tanpa Booking Hari Ini</span><span>✅</span></div>
+      <div class="stat-val" style="color:var(--green)" id="availableCount">62</div>
+      <div class="stat-hint">Dapat langsung diajukan</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Antrean Validasi</span><span>⏳</span></div>
+      <div class="stat-val" style="color:var(--amber)" id="pendingCount">0</div>
+      <div class="stat-hint">Menunggu persetujuan admin</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Dipesan Hari Ini</span><span>🔒</span></div>
+      <div class="stat-val" style="color:var(--red)" id="occupiedCount">0</div>
+      <div class="stat-hint">Jadwal terpakai</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top"><span>Okupansi Kampus</span><span>📊</span></div>
+      <div class="stat-val" id="occupancyPct">0%</div>
+      <div class="progress-bar"><div class="progress-fill" id="occupancyBar" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <!-- Pilihan Portal Terpisah -->
+  <section class="portal-grid">
+    <div class="portal-card">
+      <div>
+        <span class="campus-badge role-pill-tenant">UNTUK MAHASISWA, DOSEN &amp; ORGANISASI</span>
+        <h3>🎓 Portal Penyewa (penyewa.html)</h3>
+        <p style="color:var(--muted);margin:0">Halaman khusus pencarian ruangan kosong dan pengajuan peminjaman ruangan tanpa menampilkan menu edit/hapus admin.</p>
+        <ul>
+          <li>Melihat daftar ruangan yang tersedia lintas lantai 1–4 &amp; kategori fasilitas.</li>
+          <li>Cek kapasitas &amp; detail spesifikasi tiap ruangan sebelum meminjam.</li>
+          <li>Formulir pengajuan peminjaman lengkap dengan lampiran surat kegiatan &amp; GPS kampus.</li>
+          <li>Pantau status pengajuan secara langsung (Menunggu / Disetujui).</li>
+        </ul>
+      </div>
+      <a href="penyewa.html" class="btn-primary" style="justify-content:center">Buka Halaman Penyewa →</a>
+    </div>
+
+    <div class="portal-card">
+      <div>
+        <span class="campus-badge role-pill-admin">UNTUK PENGELOLA SARPRAS &amp; ADMIN</span>
+        <h3>🛡️ Dashboard Admin (admin.html)</h3>
+        <p style="color:var(--muted);margin:0">Halaman kendali penuh untuk memvalidasi pengajuan masuk, mengelola data lokasi kampus, serta mengunduh laporan operasional.</p>
+        <ul>
+          <li>Persetujuan atau penolakan antrean permintaan peminjaman ruangan.</li>
+          <li>Tambah ruangan baru, ubah kapasitas/fasilitas, atau hapus data ruangan.</li>
+          <li>Pantau seluruh status ruangan (Tersedia, Menunggu, Digunakan) &amp; kosongkan ruangan selesai pakai.</li>
+          <li>Export rekap data ruangan ke file CSV &amp; fitur kunci PIN Admin (default PIN: <strong>1234</strong>).</li>
+        </ul>
+      </div>
+      <a href="admin.html" class="btn-primary" style="justify-content:center;background:linear-gradient(135deg,#f59e0b,#d97706)">Buka Halaman Admin →</a>
+    </div>
+  </section>
+
+  <footer>
+    AVENUE · Sistem Informasi Manajemen Event dan Reservasi Ruangan Kampus Terintegrasi · Halaman Terpisah (Portal, Penyewa &amp; Admin)
+  </footer>
+<a class="denah-link" href="denah.png" target="_blank">Lihat denah kampus lantai 1–4</a></main>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+<script src="index.js"></script>
+<div style="text-align:center;padding:12px;font-size:12px;color:var(--muted)">Data denah: 62 kode lokasi, 31 kandidat reservasi (simulasi). Jadwal kuliah dan izin penggunaan belum diverifikasi.</div>
+</body>
+</html>
